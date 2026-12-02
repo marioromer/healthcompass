@@ -21,3 +21,6 @@ captures/
 *.secrets
 exports/
 *.export.json
+
+# Dev Workflow Suite: local run state, guard log, gate approvals
+.dws/
