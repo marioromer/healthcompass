@@ -1,0 +1,61 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push --force-with-lease *)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(gh pr merge *)",
+      "Bash(gh pr review *--approve*)",
+      "Bash(az repos pr update *--auto-complete*)",
+      "Bash(az repos pr update *--status completed*)",
+      "Bash(az repos pr set-vote *)",
+      "Bash(terraform apply *-auto-approve*)",
+      "Bash(terraform destroy *)",
+      "Bash(helm uninstall *)",
+      "Bash(kubectl delete *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git reset --hard *)",
+      "Bash(rm -rf *)",
+      "Bash(az repos pr create *)",
+      "Bash(gh pr create *)",
+      "Bash(az boards work-item create *)",
+      "Bash(az boards work-item update *)",
+      "Bash(az boards work-item delete *)",
+      "Bash(az boards work-item relation *)",
+      "Bash(az devops invoke *--http-method POST*)",
+      "Bash(az devops invoke *--http-method PATCH*)",
+      "Bash(az devops invoke *--http-method PUT*)",
+      "Bash(az devops invoke *--http-method DELETE*)",
+      "Bash(*write.py*--confirm*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/dws_hook.py\" dws_guard.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/dws_hook.py\" dws_approve.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

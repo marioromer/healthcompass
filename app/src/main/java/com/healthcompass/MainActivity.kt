@@ -23,6 +23,7 @@ import androidx.health.connect.client.time.TimeRangeFilter
 import androidx.health.connect.client.units.grams
 import androidx.health.connect.client.units.kilocalories
 import androidx.lifecycle.lifecycleScope
+import com.healthcompass.nutrition.parseNutrientAmount
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
@@ -126,7 +127,7 @@ class MainActivity : ComponentActivity() {
         log.append("• $msg\n")
     }
 
-    private fun EditText.num() = text.toString().replace(',', '.').toDoubleOrNull() ?: 0.0
+    private fun EditText.num() = parseNutrientAmount(text.toString())
 
     private fun withClient(block: suspend (HealthConnectClient) -> Unit) {
         val c = client ?: return append("❌ Health Connect nicht verfügbar.")
