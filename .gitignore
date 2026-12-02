@@ -1,0 +1,23 @@
+# Gradle / Android
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+*.aab
+build.log
+captures/
+
+# IDE
+.idea/
+*.iml
+
+# Signing
+*.jks
+*.keystore
+
+# Secrets und persönliche Gesundheitsdaten – niemals ins öffentliche Repo
+.env
+*.secrets
+exports/
+*.export.json
